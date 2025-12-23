@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2aba CMS | 后台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-bar">
+      <div class="brand">
+        <div class="brand-mark">2A</div>
+        <div>
+          <p class="brand-title">2aba CMS</p>
+          <p class="brand-subtitle">精简高效的内容后台</p>
+        </div>
+      </div>
+      <div class="user-status" id="userStatus">
+        <span class="status-dot offline"></span>
+        未登录
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="loginPanel" class="panel card">
+        <div class="panel-header">
+          <h1>后台登录</h1>
+          <p class="muted">请输入账号密码，登录管理后台。</p>
+        </div>
+        <form id="loginForm" class="form">
+          <label class="field">
+            <span>用户名</span>
+            <input id="username" name="username" type="text" placeholder="例如：admin" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="password" name="password" type="password" placeholder="输入密码" autocomplete="current-password" required />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">登录</button>
+            <button type="reset" class="btn ghost">重置</button>
+          </div>
+          <p class="helper">演示环境接受任意账号密码。</p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="panel card hidden">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">管理控制台</p>
+            <h1>欢迎回来，<span id="welcomeName"></span></h1>
+            <p class="muted">快速操作：退出登录、清理缓存、查看状态。</p>
+          </div>
+          <div class="chip" id="sessionInfo">已登录</div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="logoutBtn" class="btn danger">
+            <span class="icon">⇦</span>
+            退出登录
+          </button>
+          <button id="clearCacheBtn" class="btn accent">
+            <span class="icon">🗑</span>
+            清除缓存
+          </button>
+          <button id="refreshBtn" class="btn ghost">
+            <span class="icon">↻</span>
+            刷新仪表盘
+          </button>
+        </div>
+
+        <div class="grid">
+          <article class="card stat">
+            <p class="eyebrow">缓存状态</p>
+            <h2 id="cacheStatus">未生成</h2>
+            <p class="muted">缓存将保存近期使用的数据以提升性能。</p>
+          </article>
+          <article class="card stat">
+            <p class="eyebrow">上次登录</p>
+            <h2 id="lastLogin">--</h2>
+            <p class="muted">记录最近一次登录时间，方便安全审计。</p>
+          </article>
+          <article class="card stat">
+            <p class="eyebrow">会话状态</p>
+            <h2 id="sessionState">活跃</h2>
+            <p class="muted">登录后将自动保护敏感操作。</p>
+          </article>
+        </div>
+
+        <div class="panel-footer">
+          <div class="badge success" id="toast">状态更新完成</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2024 2aba CMS · 白 / 蓝 / 橙色主题后台</p>
+    </footer>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
